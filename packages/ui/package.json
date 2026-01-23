@@ -1,6 +1,6 @@
 {
   "name": "@bestaff/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -112,9 +112,7 @@
     "input-otp": "catalog:web-ui",
     "lucide-react": "catalog:web-ui",
     "next-themes": "catalog:web-ui",
-    "react": "catalog:react19",
     "react-day-picker": "catalog:web-ui",
-    "react-dom": "catalog:react19",
     "react-hook-form": "catalog:third-party",
     "react-resizable-panels": "catalog:web-ui",
     "recharts": "catalog:web-ui",

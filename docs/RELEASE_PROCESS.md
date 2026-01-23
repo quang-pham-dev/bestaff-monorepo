@@ -6,6 +6,11 @@
 
 This document outlines the release process for the BestaffAI monorepo. We use [Changesets](https://github.com/changesets/changesets) for versioning and changelog generation.
 
+For hands-on steps and a release-ready checklist, see:
+
+- `RELEASE_GUILD.md`
+- `RELEASE_CHECKLIST.md`
+
 ---
 
 ## Table of Contents
@@ -17,6 +22,7 @@ This document outlines the release process for the BestaffAI monorepo. We use [C
 5. [Semantic Versioning](#5-semantic-versioning)
 6. [CI/CD Integration](#6-cicd-integration)
 7. [Rollback Procedures](#7-rollback-procedures)
+8. [Feature Flags and Release Branches](#8-feature-flags-and-release-branches)
 
 ---
 
@@ -63,6 +69,18 @@ Create a changeset when you make changes that:
 | Test additions only         | ❌ No               | -         |
 
 \*Unless the refactoring affects behavior
+
+### 1.3 Release Cadence
+
+Standard release cadence is defined by the platform team and may vary by product.
+
+Default expectations (unless a product has a stricter cadence):
+
+- Scheduled releases: Weekly or bi-weekly release trains
+- Hotfixes: As needed for customer-impacting issues
+- Release windows: Off-peak hours aligned with operational support
+
+Cadence and release windows should be reviewed quarterly.
 
 ---
 
@@ -228,9 +246,9 @@ pnpm version-packages  # Creates 0.2.0
 
 ## 4. Publishing & Deployment
 
-### 4.1 Full Release Command
+### 4.1 Release Commands
 
-The release command handles everything:
+Recommended (trunk-based):
 
 ```bash
 pnpm release
@@ -238,8 +256,19 @@ pnpm release
 
 This runs:
 
+1. `turbo run build` - Build all packages and apps
+2. `changeset publish` - Publish and create git tags
+
+One-shot (not recommended, no release PR):
+
+```bash
+pnpm release:full
+```
+
+This runs:
+
 1. `changeset version` - Update versions
-2. `pnpm -r build` - Build all packages
+2. `turbo run build` - Build all packages and apps
 3. `changeset publish` - Publish and create git tags
 
 ### 4.2 Web Application Deployment
@@ -386,22 +415,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v2
+      - uses: pnpm/action-setup@v4
         with:
           version: 10.25.0
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: '.nvmrc'
           cache: 'pnpm'
 
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
 
       - name: Create Release Pull Request
         uses: changesets/action@v1
         with:
           version: pnpm version-packages
-          publish: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -413,6 +441,30 @@ jobs:
 | PR merged to `main` | Vercel deploys preview    |
 | Version PR merged   | Vercel deploys production |
 | Git tag pushed      | Release notes generated   |
+
+---
+
+## 8. Feature Flags and Release Branches
+
+### 8.1 Feature Flags (Required for Risky Changes)
+
+Use feature flags for all high-risk or customer-facing changes. Flags allow safe rollout and fast rollback without reverting code.
+
+Minimum expectations:
+
+- Flags are off by default in production
+- Flags are documented with owner and expiry date
+- Rollout plan is attached to the release PR
+
+### 8.2 Short-Lived Release Branch
+
+Trunk-based remains the default. Use a short-lived release branch only when stabilization is required (e.g., large migrations, coordinated releases).
+
+Guidelines:
+
+- Create `release/<date>-<scope>` from `main`
+- Stabilize and apply hotfixes directly on the release branch
+- Merge back into `main` immediately after release
 
 ---
 
@@ -475,11 +527,12 @@ For urgent production fixes:
 
 ## 8. Scripts Reference
 
-| Script                  | Command                                                   | Description                               |
-| ----------------------- | --------------------------------------------------------- | ----------------------------------------- |
-| `pnpm changeset`        | `changeset`                                               | Interactive CLI to create a new changeset |
-| `pnpm version-packages` | `changeset version`                                       | Bumps versions and updates changelogs     |
-| `pnpm release`          | `changeset version && pnpm -r build && changeset publish` | Full release flow                         |
+| Script                  | Command                                                     | Description                               |
+| ----------------------- | ----------------------------------------------------------- | ----------------------------------------- |
+| `pnpm changeset`        | `changeset`                                                 | Interactive CLI to create a new changeset |
+| `pnpm version-packages` | `changeset version`                                         | Bumps versions and updates changelogs     |
+| `pnpm release`          | `turbo run build && changeset publish`                      | Publish from main after version PR merged |
+| `pnpm release:full`     | `changeset version && turbo run build && changeset publish` | One-shot release (not recommended)        |
 
 ---
 

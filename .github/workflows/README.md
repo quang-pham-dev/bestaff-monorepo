@@ -1,12 +1,13 @@
 # GitHub Actions Workflows
 
-This directory contains CI/CD workflows for the BeStaff Mobile monorepo.
+This directory contains CI/CD workflows for the Bestaff monorepo.
 
 ## 📋 Workflows Overview
 
 | Workflow        | File              | Trigger                       | Status      |
 | --------------- | ----------------- | ----------------------------- | ----------- |
-| **CI**          | `ci.yml`          | Push/PR to `main`, `develop`  | ✅ Active   |
+| **CI**          | `ci.yml`          | Push/PR to `main`             | ✅ Active   |
+| **Release**     | `release.yml`     | Push/Manual on `main`         | ✅ Active   |
 | **Deploy Docs** | `deploy-docs.yml` | Push to `main` (docs changes) | ⏸️ Disabled |
 
 ---
@@ -46,8 +47,8 @@ graph LR
 
 | Setting         | Value                                |
 | --------------- | ------------------------------------ |
-| Node.js Version | From `.nvmrc` (v20.14.0)             |
-| Package Manager | pnpm 9.15.0                          |
+| Node.js Version | From `.nvmrc` (v22.20.0)             |
+| Package Manager | pnpm 10.25.0                         |
 | Concurrency     | Cancels previous runs on same branch |
 
 ### Triggers
@@ -55,9 +56,9 @@ graph LR
 ```yaml
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
-    branches: [main, develop]
+    branches: [main]
 ```
 
 ### Required Secrets
@@ -66,16 +67,35 @@ None - this workflow uses no external secrets.
 
 ---
 
+## 🚀 Release Workflow (`release.yml`)
+
+### Purpose
+
+Creates a version PR from Changesets on every push to `main` (or manual trigger). This keeps trunk-based releases predictable and reviewable.
+
+### Behavior
+
+- If changesets are present, a release PR is opened with version bumps and changelog updates.
+- If no changesets are present, no PR is created.
+
+### Required Secrets
+
+None (uses `GITHUB_TOKEN`).
+
+---
+
 ## 📚 Deploy Docs Workflow (`deploy-docs.yml`)
 
 ### Status: ⏸️ **DISABLED**
 
-This workflow is currently disabled because the referenced documentation app (`apps/orbit-web`) does not exist in the repository.
+This workflow is currently disabled because the referenced documentation app (`apps/docs`) does not exist in the repository.
 
 ### Current Apps in Repository
 
-- `apps/mobile-app` - Main React Native mobile application
-- `apps/mobile-storybook` - Component development environment
+- `apps/marketing-web` - Marketing site (Next.js)
+- `apps/admin-portal` - Internal portal (Vite)
+- `apps/members-web` - Members site (Next.js)
+- `apps/strapi-cms` - CMS (Strapi)
 
 ### To Enable This Workflow
 
@@ -168,7 +188,7 @@ Error: Lockfile is not up to date
 #### 2. Type errors in CI but not locally
 
 **Cause**: Different TypeScript or dependency versions.
-**Solution**: Ensure you're using Node.js v20.14.0 (check `.nvmrc`).
+**Solution**: Ensure you're using Node.js v22.20.0 (check `.nvmrc`).
 
 #### 3. Build fails on packages
 

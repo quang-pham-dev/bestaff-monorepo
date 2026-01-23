@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "linked": [],
+  "access": "restricted",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": [
+    "@bestaff/admin-portal",
+    "@bestaff/marketing-web",
+    "@bestaff/members-web",
+    "@bestaff/strapi-cms",
+    "@bestaff/storybook"
+  ],
+  "privatePackages": {
+    "version": true,
+    "tag": false
+  }
+}

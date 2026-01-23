@@ -4,7 +4,7 @@
 #
 # This workflow is currently disabled because:
 # - The referenced apps/docs does not exist in this repository
-# - Current apps are: mobile-app, mobile-storybook
+# - Current apps are: marketing-web, admin-portal, members-web, strapi-cms
 #
 # To enable this workflow in the future:
 # 1. Create a documentation app (e.g., using Docusaurus, VitePress, or similar)
@@ -39,7 +39,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9.15.0
+          version: 10.25.0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

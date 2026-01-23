@@ -210,7 +210,7 @@ bestaff-monorepo/
 ├── packages/          # Shared packages (2 current + more planned)
 ├── configs/           # Development tooling (4)
 ├── specs/             # Technical specifications
-└── docs/              # Documentation
+└──               # Documentation
 ```
 
 ### 3.3 Workspace Configuration
@@ -366,7 +366,7 @@ bestaff-monorepo/
 │   ├── tailwind-config/       # Shared Tailwind config
 │   └── typescript-config/     # Shared TypeScript configs
 ├── specs/                      # Technical specifications
-├── docs/                       # Project documentation
+├──                        # Project documentation
 ├── scripts/                    # Build & utility scripts
 ├── turbo/                      # Turborepo generators
 ├── package.json               # Root package.json
@@ -685,7 +685,7 @@ pnpm marketing:lint    # Lint code
 
 ---
 
-### 6.4 Strapi CMS (@bestaff/cms)
+### 6.4 Strapi CMS (@bestaff/strapi-cms)
 
 **Framework:** Strapi  
 **Status:** ✅ Active
@@ -1005,6 +1005,8 @@ pnpm test:ui           # Vitest UI
 
 ### 11.1 Git Workflow
 
+We use trunk-based development with `main` as the single trunk. All work is merged via short-lived branches (feature/fix/chore/hotfix), and `main` is protected by CI.
+
 ```mermaid
 gitGraph
     commit id: "main"
@@ -1056,15 +1058,25 @@ feat(ui): add new DatePicker component
 ```yaml
 # .github/workflows/ci.yml
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v2
-      - run: pnpm install
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm check-types
       - run: pnpm test

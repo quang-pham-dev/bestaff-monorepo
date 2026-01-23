@@ -1,116 +1,78 @@
 # BestaffAI Monorepo Documentation
 
-> **Last Updated:** January 23, 2026  
-> **Version:** 1.0.0  
-> **Authors:** Architecture Team
+## Operational Playbooks & Technical Specifications
+
+| Metadata           | Information                  |
+| :----------------- | :--------------------------- |
+| **Status**         | 🟢 `STABLE`                  |
+| **Document Owner** | Architecture & Platform Team |
+| **Last Updated**   | 2026-01-23                   |
+| **Version**        | v1.1.0                       |
+
+---
 
 ## 📚 Overview
 
-This directory contains comprehensive technical documentation for the **BestaffAI Monorepo** project. The documentation is designed to help developers, architects, and stakeholders understand the architectural decisions, design patterns, and best practices implemented in the monorepo.
-
-## 📂 Documentation Index
-
-### [ARCHITECTURE.md](./ARCHITECTURE.md)
-
-Complete architectural documentation covering:
-
-- **System Overview**: High-level architecture philosophy and design principles
-- **Technology Stack**: Detailed breakdown of all frameworks, libraries, and tools with exact versions
-- **Monorepo Architecture**: Turborepo configuration, pnpm workspaces, and dependency graph
-- **Core Packages**: In-depth documentation of shared packages (`@bestaff/ui`, `@bestaff/logger`)
-- **Applications**: Web apps structure (Admin Portal, Marketing Web, Members Web, Strapi CMS)
-- **Design System**: UI component library, theming, and styling approach
-- **State Management**: TanStack Query patterns and React Context usage
-- **Build & Deployment**: Turborepo pipeline, CI/CD configurations
-- **Testing Strategy**: Unit, integration, and E2E testing approaches
-- **Development Workflow**: Git workflow, code review, and CI/CD pipelines
-
-### [GETTING_STARTED.md](./GETTING_STARTED.md)
-
-Onboarding guide for new developers:
-
-- Prerequisites and environment setup
-- Installation and first run instructions
-- Project navigation and key commands
-- Recommended VS Code extensions
-- Troubleshooting common issues
-
-### [DEVELOPMENT.md](./DEVELOPMENT.md)
-
-Daily development reference:
-
-- Adding new packages and components
-- Dependency management with pnpm catalogs
-- Turborepo task reference
-- Code standards and conventions
-- Testing guidelines and best practices
-
-### [RELEASE_PROCESS.md](./RELEASE_PROCESS.md)
-
-Release and versioning guide:
-
-- Changesets workflow for versioning
-- Semantic versioning conventions
-- Deployment procedures
-- Mobile app release process (future)
+This directory contains the core knowledge base for the **BestaffAI Monorepo**. Our documentation is divided into **Playbooks** (operational procedures) and **Technical Specifications** (system design).
 
 ---
 
-## 👥 Intended Audience
+## 📂 Documentation Playbooks
 
-| Role                 | Focus Areas                                                 |
-| -------------------- | ----------------------------------------------------------- |
-| **Developers**       | Understanding codebase structure, patterns, and conventions |
-| **Architects**       | System design decisions and architectural patterns          |
-| **Team Leads**       | Onboarding new team members and technical planning          |
-| **DevOps Engineers** | Build, deployment, and CI/CD configuration                  |
-| **Stakeholders**     | Technical overview and system capabilities                  |
+Our playbooks provide step-by-step guidance for common operations and development workflows.
 
----
+### 🚀 Release & Delivery
 
-## 🔄 Maintenance
+- **[RELEASE_PLAYBOOK.md](./RELEASE_PLAYBOOK.md)**: The central hub for release engineering, versioning, and deployment orchestration.
+- **[CONTINUOUS_DEPLOYMENT_PLAYBOOK.md](./CONTINUOUS_DEPLOYMENT_PLAYBOOK.md)**: Procedures for safe, automated delivery to production.
+- **[RELEASE_PROCESS.md](./RELEASE_PROCESS.md)**: Deep dive into Changesets and Semantic Versioning.
+- **[RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md)**: Operational verification steps for every release.
 
-This documentation should be updated when:
+### 🧪 Quality & Integration
 
-- Major architectural changes are implemented
-- New packages or apps are added to the monorepo
-- Technology stack is upgraded or replaced
-- New patterns or conventions are established
-- Significant refactoring occurs
+- **[CONTINUOUS_INTEGRATION_PLAYBOOK.md](./CONTINUOUS_INTEGRATION_PLAYBOOK.md)**: Standards for automated quality gates, linting, and testing.
+- **[CI_CD.md](./CI_CD.md)**: Technical specification of our GitHub Actions and Turborepo setup.
 
----
+### 🛠 Development & Onboarding
 
-## 📝 Contributing to Documentation
+- **[GETTING_STARTED_PLAYBOOK.md](./GETTING_STARTED_PLAYBOOK.md)**: Essential onboarding guide for setting up your local environment.
+- **[DEVELOPMENT_PLAYBOOK.md](./DEVELOPMENT_PLAYBOOK.md)**: Daily development reference, task orchestration, and coding standards.
+- **[BRANCHING_STRATEGY_PLAYBOOK.md](./BRANCHING_STRATEGY_PLAYBOOK.md)**: Policies for Git Flow, Trunk-Based Development, and PR reviews.
+- **[EXPERIMENTAL-TRUNK-BASED-DEVELOPMENT_PLAYBOOK.md](./EXPERIMENTAL-TRUNK-BASED-DEVELOPMENT_PLAYBOOK.md)**: Hybrid TBD strategy details.
 
-When updating documentation:
+### 👥 Governance
 
-1. Keep information accurate and up-to-date with the codebase
-2. Use clear, concise language
-3. Include code examples where helpful
-4. Add Mermaid diagrams for complex relationships
-5. Link to relevant files using relative paths
-6. Follow the existing structure and formatting style
-7. Update the "Last Updated" date in document headers
+- **[OWNERSHIP_PLAYBOOK.md](./OWNERSHIP_PLAYBOOK.md)**: Ownership matrix, on-call responsibilities, and escalation paths.
 
 ---
 
-## 📖 Quick Start
+## 🏗 Technical Specifications
 
-New to the project? Follow this path:
+Detailed design documents for system-wide architecture.
 
-1. **Read** the [Architecture Overview](./ARCHITECTURE.md#1-system-overview)
-2. **Review** the [Technology Stack](./ARCHITECTURE.md#2-technology-stack)
-3. **Understand** the [Monorepo Structure](./ARCHITECTURE.md#3-monorepo-architecture)
-4. **Explore** the [Core Packages](./ARCHITECTURE.md#5-core-packages)
-5. **Setup** your environment with [Getting Started](./GETTING_STARTED.md)
-6. **Learn** the [Development Workflow](./DEVELOPMENT.md)
+- **[ARCHITECTURE.md](./ARCHITECTURE.md)**: The "Source of Truth" for system design, tech stack, and monorepo philosophy.
 
 ---
 
-## 📞 Contact
+## 🔄 Maintenance Policy
 
-For questions or clarifications about this documentation:
+This documentation must be updated in tandem with code changes.
 
-- Open an issue in the project repository
-- Contact the Engineering Team via Slack
-- Email: engineering@BestaffAI.com
+1. **Playbooks**: Update when operational steps or tools change.
+2. **Specs**: Update during the technical design phase (RFCs).
+
+---
+
+## 📖 Recommended Reading Path
+
+New to the project? Follow this sequence:
+
+1. 🏛 **Understand the vision**: [Architecture Specs](./ARCHITECTURE.md)
+2. 💻 **Set up your machine**: [Getting Started Playbook](./GETTING_STARTED_PLAYBOOK.md)
+3. 🌿 **Learn the workflow**: [Branching Strategy Playbook](./BRANCHING_STRATEGY_PLAYBOOK.md)
+4. ⚙️ **Daily tasks**: [Development Playbook](./DEVELOPMENT_PLAYBOOK.md)
+5. 🚢 **Ship code**: [Release Playbook](./RELEASE_PLAYBOOK.md)
+
+---
+
+_© 2026 Bestaff Engineering. All rights reserved._

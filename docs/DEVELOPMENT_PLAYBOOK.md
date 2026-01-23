@@ -1,7 +1,7 @@
-# Development Guide
+# Development Playbook
 
 > **Last Updated:** January 23, 2026  
-> **Version:** 1.0.0  
+> **Version:** 1.1.0  
 > **Authors:** Architecture Team
 
 This guide provides comprehensive instructions for common development tasks within the BestaffAI monorepo.
@@ -65,7 +65,7 @@ cd packages/api-client
   },
   "scripts": {
     "build": "tsup",
-    "dev": "tsup --watch",
+    "dev": "tsup",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --max-warnings 0 --fix",
     "format": "prettier --check .",
@@ -361,11 +361,13 @@ pnpm audit
 
 ## 4. Turborepo Tasks
 
+This repo uses `turbo watch dev` for development. Library packages should keep `dev` as a one-shot task (no watch). Apps override `dev` to run persistent dev servers.
+
 ### 4.1 Task Reference
 
 | Task            | Command              | Description                 |
 | --------------- | -------------------- | --------------------------- |
-| `dev`           | `pnpm dev`           | Start all dev servers       |
+| `dev`           | `pnpm dev`           | Start dev (watch + servers) |
 | `build`         | `pnpm build`         | Build all packages and apps |
 | `lint`          | `pnpm lint`          | Run ESLint                  |
 | `lint:fix`      | `pnpm lint:fix`      | Fix lint issues             |
@@ -406,6 +408,13 @@ pnpm build --dry-run
 # Clear cache
 pnpm clean:turbo
 ```
+
+### 4.4 Turborepo Best Practices
+
+- Define tasks in each package `package.json`; root scripts must delegate via `turbo run <task>`.
+- Use `turbo run` in CI and scripts; reserve `turbo <task>` for interactive terminal use.
+- Avoid root `.env` files; keep env files near the app/package that consumes them.
+- Use `turbo watch dev` for development to keep dependencies in sync.
 
 ---
 
@@ -622,13 +631,15 @@ pnpm --filter @bestaff/ui test:ui
 
 ## 7. Git Workflow
 
+We use trunk-based development. The single trunk is `main`, and all work is merged via short-lived branches. See `BRANCHING_STRATEGY_PLAYBOOK.md`.
+
 ### 7.1 Branch Naming
 
 | Type    | Pattern               | Example                    |
 | ------- | --------------------- | -------------------------- |
 | Feature | `feat/[description]`  | `feat/add-data-table`      |
 | Bug fix | `fix/[description]`   | `fix/button-accessibility` |
-| Docs    | `docs/[description]`  | `docs/update-readme`       |
+| Docs    | `[description]`       | `update-readme`            |
 | Chore   | `chore/[description]` | `chore/update-deps`        |
 
 ### 7.2 Commit Messages

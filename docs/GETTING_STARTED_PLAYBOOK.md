@@ -1,4 +1,4 @@
-# Getting Started
+# Getting Started Playbook
 
 > **Last Updated:** January 23, 2026  
 > **Version:** 1.0.0  
@@ -217,7 +217,7 @@ bestaff-monorepo/
 │   ├── prettier-config/
 │   ├── tailwind-config/
 │   └── typescript-config/
-├── docs/                       # Documentation
+├──                        # Documentation
 ├── specs/                      # Technical specifications
 └── scripts/                    # Build scripts
 ```
@@ -370,7 +370,7 @@ Read the [Architecture Documentation](./ARCHITECTURE.md) to understand:
 
 ### 7.2 Understand the Development Workflow
 
-Review the [Development Guide](./DEVELOPMENT.md) for:
+Review the [Development Guide](./DEVELOPMENT_PLAYBOOK.md) for:
 
 - Adding new components and packages
 - Testing guidelines
@@ -403,11 +403,12 @@ Start by exploring:
 ### 7.5 Make Your First Contribution
 
 1. Pick a small task (bug fix or minor improvement)
-2. Create a feature branch: `git checkout -b feat/your-feature`
-3. Make your changes
-4. Run tests: `pnpm test`
-5. Create a changeset: `pnpm changeset`
-6. Open a PR and request review
+2. Sync trunk: `git checkout main && git pull`
+3. Create a feature branch from `main`: `git checkout -b feat/your-feature`
+4. Make your changes
+5. Run tests: `pnpm test`
+6. Create a changeset: `pnpm changeset`
+7. Open a PR and request review
 
 ---
 

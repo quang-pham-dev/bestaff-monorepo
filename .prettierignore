@@ -14,3 +14,4 @@ out
 .tanstack
 **/*.gen.ts
 **/routeTree.gen.ts
+pnpm-lock.yaml
