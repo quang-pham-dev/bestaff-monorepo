@@ -1,0 +1,22 @@
+{
+  "name": "@bestaff/vitest-config",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.ts",
+    "./react": "./react.ts",
+    "./node": "./node.ts"
+  },
+  "dependencies": {
+    "vitest": "catalog:testing",
+    "@vitest/coverage-v8": "catalog:testing",
+    "@vitest/ui": "catalog:testing",
+    "jsdom": "catalog:testing",
+    "vite": "catalog:vite-ecosystem",
+    "@vitejs/plugin-react": "catalog:vite-ecosystem",
+    "vite-tsconfig-paths": "catalog:vite-ecosystem"
+  }
+}

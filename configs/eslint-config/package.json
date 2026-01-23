@@ -18,7 +18,8 @@
     "./base": "./base.js",
     "./react-internal-library": "./react-internal-library.js",
     "./next-internal-library": "./next-internal-library.js",
-    "./react-native-library": "./react-native-library.js"
+    "./react-native-library": "./react-native-library.js",
+    "./storybook": "./storybook.js"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
