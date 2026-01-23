@@ -2,3 +2,4 @@
 .tanstack
 src/routeTree.gen.ts
 **/*.gen.ts
+coverage

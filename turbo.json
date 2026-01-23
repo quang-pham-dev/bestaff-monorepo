@@ -1,8 +1,7 @@
 {
   "$schema": "https://turborepo.com/schema.json",
-  "globalDependencies": ["**/.env", "**/.env.*"],
-  "globalEnv": [],
-  "globalPassThroughEnv": [
+  "globalDependencies": [],
+  "globalEnv": [
     "NODE_ENV",
     "ENVIRONMENT",
     "SERVICE_NAME",
@@ -23,42 +22,35 @@
     "NEXT_PUBLIC_LOG_LEVEL",
     "NEXT_PUBLIC_LOG_PRETTY"
   ],
+  "globalPassThroughEnv": ["CI"],
   "ui": "tui",
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*"],
       "outputs": [
         "dist/**",
         "build/**",
         ".next/**",
+        "!.next/cache/**",
         "node_modules/.cache/metro/**"
       ]
     },
-    "build:packages": {
-      "dependsOn": ["^build:packages"],
-      "outputs": ["build/packages/**"]
-    },
-    "format": {
-      "dependsOn": ["^format"]
-    },
+    "format": {},
     "format:fix": {
-      "dependsOn": ["^format:fix"],
       "cache": false
     },
-    "lint": {
-      "dependsOn": ["^lint"]
-    },
+    "lint": {},
     "lint:fix": {
-      "dependsOn": ["^lint:fix"],
       "cache": false
     },
     "check-types": {
-      "dependsOn": ["^check-types"]
+      "dependsOn": ["^build"]
     },
     "dev": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^dev"],
       "cache": false,
-      "persistent": true
+      "persistent": false
     },
     "start": {
       "dependsOn": ["^build"],
@@ -68,23 +60,9 @@
     "clean": {
       "cache": false
     },
-    "changeset": {
-      "dependsOn": ["^changeset"]
-    },
-    "version-packages": {
-      "dependsOn": ["^version-packages"]
-    },
-    "release": {
-      "dependsOn": ["^build"],
-      "outputs": []
-    },
-    "preview-storybook": {
-      "dependsOn": ["^build"],
-      "cache": false
-    },
     "test": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**/*.tsx", "src/**/*.ts", "test/**/*.ts", "test/**/*.tsx"]
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*"]
     },
     "test:watch": {
       "dependsOn": ["^build"],
@@ -93,27 +71,22 @@
     },
     "test:coverage": {
       "dependsOn": ["^build"],
-      "outputs": ["coverage/**"]
+      "outputs": ["coverage/**"],
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*"]
     },
     "test:ui": {
       "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
     },
-    "e2e": {
-      "dependsOn": ["build"],
-      "outputs": []
-    },
-    "e2e:ui": {
-      "dependsOn": ["^e2e:ui"],
-      "outputs": []
-    },
-    "codegen": {
-      "outputs": ["packages/ui/generated/**"]
-    },
-    "devtools": {
+    "storybook:dev": {
+      "dependsOn": ["^build"],
       "cache": false,
-      "dependsOn": ["build"]
+      "persistent": true
+    },
+    "storybook:build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
     }
   }
 }
