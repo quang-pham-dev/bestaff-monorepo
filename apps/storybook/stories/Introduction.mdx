@@ -1,0 +1,119 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# BestaffAI Design System
+
+Welcome to the **BestaffAI** component library documentation. This Storybook serves as the single source of truth for our UI components, providing interactive examples, accessibility audits, and usage guidelines.
+
+## 🚀 Getting Started
+
+### Installation
+
+The `@bestaff/ui` package is an internal workspace package. It's automatically linked via pnpm workspaces.
+
+```json
+{
+  "dependencies": {
+    "@bestaff/ui": "workspace:*"
+  }
+}
+```
+
+### Basic Usage
+
+Import components directly from their paths for optimal tree-shaking:
+
+```tsx
+import { Button } from '@bestaff/ui/components/button';
+import { Card, CardContent, CardHeader } from '@bestaff/ui/components/card';
+import { Input } from '@bestaff/ui/components/input';
+
+function MyComponent() {
+  return (
+    <Card>
+      <CardHeader>Welcome</CardHeader>
+      <CardContent>
+        <Input placeholder="Enter your name" />
+        <Button>Submit</Button>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+## 🎨 Design Principles
+
+### 1. Accessibility First
+
+All components meet **WCAG 2.1 AA** standards. Each story includes automated accessibility checks via the a11y addon.
+
+### 2. Composable
+
+Components use the **Slot pattern** (via Radix UI) for flexible composition. Use the `asChild` prop to render as a different element.
+
+```tsx
+<Button asChild>
+  <a href="/dashboard">Go to Dashboard</a>
+</Button>
+```
+
+### 3. Themeable
+
+Full **light/dark mode** support via CSS custom properties. Toggle the theme using the toolbar above.
+
+### 4. Type-Safe
+
+Complete **TypeScript** definitions for all components and hooks. IntelliSense works out of the box.
+
+## 📦 Package Structure
+
+```
+@bestaff/ui/
+├── components/     # 48 UI components
+├── hooks/          # 11 custom React hooks
+├── lib/            # Utilities (cn, etc.)
+└── styles/         # Global CSS & design tokens
+```
+
+## 🎯 Component Categories
+
+| Category         | Description           | Examples                         |
+| ---------------- | --------------------- | -------------------------------- |
+| **Layout**       | Structural components | Card, Accordion, Tabs, Separator |
+| **Forms**        | Input controls        | Button, Input, Select, Checkbox  |
+| **Navigation**   | Menus & navigation    | Sidebar, Breadcrumb, Pagination  |
+| **Overlays**     | Floating UI           | Dialog, Sheet, Popover, Tooltip  |
+| **Feedback**     | Status indicators     | Alert, Badge, Progress, Sonner   |
+| **Data Display** | Data visualization    | Table, Calendar, Chart, Avatar   |
+
+## 🔧 Utilities
+
+### The `cn()` Helper
+
+Use `cn()` from `@bestaff/ui/lib/utils` to merge Tailwind classes:
+
+```tsx
+import { cn } from '@bestaff/ui/lib/utils';
+
+<div
+  className={cn(
+    'flex items-center gap-2',
+    isActive && 'bg-primary text-primary-foreground',
+    className,
+  )}
+/>;
+```
+
+## 📚 Resources
+
+- [Architecture Documentation](/docs/ARCHITECTURE.md)
+- [Development Guide](/docs/DEVELOPMENT.md)
+- [Tailwind CSS](https://tailwindcss.com)
+- [Radix UI](https://radix-ui.com)
+- [shadcn/ui](https://ui.shadcn.com)
+
+---
+
+**Version:** 0.1.0  
+**Last Updated:** January 2026

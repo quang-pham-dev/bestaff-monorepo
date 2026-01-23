@@ -1,0 +1,240 @@
+import { ColorItem, ColorPalette, Meta } from '@storybook/blocks';
+
+<Meta title="Design Tokens/Colors" />
+
+# Color System
+
+Our design system uses the **OKLCH color space** for perceptually uniform colors. This ensures consistent color contrast and accessibility across the entire application.
+
+## Why OKLCH?
+
+OKLCH (Oklab Lightness Chroma Hue) provides:
+
+- **Perceptual uniformity**: Colors with the same lightness value appear equally bright
+- **Better color mixing**: Gradients and color transitions look more natural
+- **Accessibility**: Easier to maintain WCAG-compliant contrast ratios
+
+## Semantic Colors
+
+These are the core semantic colors used throughout the design system. Toggle between light and dark themes using the toolbar to see how colors adapt.
+
+### Background & Foreground
+
+<ColorPalette>
+  <ColorItem
+    title="Background"
+    subtitle="--background"
+    colors={{
+      Light: 'oklch(1 0 0)',
+      Dark: 'oklch(0.145 0 0)',
+    }}
+  />
+  <ColorItem
+    title="Foreground"
+    subtitle="--foreground"
+    colors={{
+      Light: 'oklch(0.145 0 0)',
+      Dark: 'oklch(0.985 0 0)',
+    }}
+  />
+</ColorPalette>
+
+### Primary Colors
+
+<ColorPalette>
+  <ColorItem
+    title="Primary"
+    subtitle="--primary"
+    colors={{
+      Light: 'oklch(0.205 0 0)',
+      Dark: 'oklch(0.985 0 0)',
+    }}
+  />
+  <ColorItem
+    title="Primary Foreground"
+    subtitle="--primary-foreground"
+    colors={{
+      Light: 'oklch(0.985 0 0)',
+      Dark: 'oklch(0.205 0 0)',
+    }}
+  />
+</ColorPalette>
+
+### Secondary Colors
+
+<ColorPalette>
+  <ColorItem
+    title="Secondary"
+    subtitle="--secondary"
+    colors={{
+      Light: 'oklch(0.97 0 0)',
+      Dark: 'oklch(0.269 0 0)',
+    }}
+  />
+  <ColorItem
+    title="Muted"
+    subtitle="--muted"
+    colors={{
+      Light: 'oklch(0.97 0 0)',
+      Dark: 'oklch(0.269 0 0)',
+    }}
+  />
+  <ColorItem
+    title="Accent"
+    subtitle="--accent"
+    colors={{
+      Light: 'oklch(0.97 0 0)',
+      Dark: 'oklch(0.269 0 0)',
+    }}
+  />
+</ColorPalette>
+
+### Status Colors
+
+<ColorPalette>
+  <ColorItem
+    title="Destructive"
+    subtitle="--destructive"
+    colors={{
+      Light: 'oklch(0.577 0.245 27.325)',
+      Dark: 'oklch(0.396 0.141 25.723)',
+    }}
+  />
+</ColorPalette>
+
+### UI Colors
+
+<ColorPalette>
+  <ColorItem
+    title="Border"
+    subtitle="--border"
+    colors={{
+      Light: 'oklch(0.922 0 0)',
+      Dark: 'oklch(0.269 0 0)',
+    }}
+  />
+  <ColorItem
+    title="Input"
+    subtitle="--input"
+    colors={{
+      Light: 'oklch(0.922 0 0)',
+      Dark: 'oklch(0.269 0 0)',
+    }}
+  />
+  <ColorItem
+    title="Ring"
+    subtitle="--ring"
+    colors={{
+      Light: 'oklch(0.708 0 0)',
+      Dark: 'oklch(0.556 0 0)',
+    }}
+  />
+</ColorPalette>
+
+## Chart Colors
+
+These colors are used for data visualization components like charts and graphs.
+
+<ColorPalette>
+  <ColorItem
+    title="Chart 1"
+    subtitle="--chart-1"
+    colors={{
+      Light: 'oklch(0.646 0.222 41.116)',
+      Dark: 'oklch(0.488 0.243 264.376)',
+    }}
+  />
+  <ColorItem
+    title="Chart 2"
+    subtitle="--chart-2"
+    colors={{
+      Light: 'oklch(0.6 0.118 184.704)',
+      Dark: 'oklch(0.696 0.17 162.48)',
+    }}
+  />
+  <ColorItem
+    title="Chart 3"
+    subtitle="--chart-3"
+    colors={{
+      Light: 'oklch(0.398 0.07 227.392)',
+      Dark: 'oklch(0.769 0.188 70.08)',
+    }}
+  />
+  <ColorItem
+    title="Chart 4"
+    subtitle="--chart-4"
+    colors={{
+      Light: 'oklch(0.828 0.189 84.429)',
+      Dark: 'oklch(0.627 0.265 303.9)',
+    }}
+  />
+  <ColorItem
+    title="Chart 5"
+    subtitle="--chart-5"
+    colors={{
+      Light: 'oklch(0.769 0.188 70.08)',
+      Dark: 'oklch(0.645 0.246 16.439)',
+    }}
+  />
+</ColorPalette>
+
+## Sidebar Colors
+
+Special colors for the sidebar component.
+
+<ColorPalette>
+  <ColorItem
+    title="Sidebar"
+    subtitle="--sidebar"
+    colors={{
+      Light: 'oklch(0.985 0 0)',
+      Dark: 'oklch(0.205 0 0)',
+    }}
+  />
+  <ColorItem
+    title="Sidebar Primary"
+    subtitle="--sidebar-primary"
+    colors={{
+      Light: 'oklch(0.205 0 0)',
+      Dark: 'oklch(0.488 0.243 264.376)',
+    }}
+  />
+  <ColorItem
+    title="Sidebar Accent"
+    subtitle="--sidebar-accent"
+    colors={{
+      Light: 'oklch(0.97 0 0)',
+      Dark: 'oklch(0.269 0 0)',
+    }}
+  />
+</ColorPalette>
+
+## Usage
+
+### In CSS
+
+```css
+.my-element {
+  background-color: var(--background);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+```
+
+### With Tailwind CSS
+
+```tsx
+<div className="bg-background text-foreground border-border">Content</div>
+```
+
+### Using the Theme
+
+Colors automatically switch between light and dark modes based on the `.dark` class on the root element.
+
+```tsx
+import { ThemeProvider } from '@bestaff/ui/components/theme-provider';
+
+<ThemeProvider defaultTheme="system" enableSystem>
+  <App />
+</ThemeProvider>;
+```
