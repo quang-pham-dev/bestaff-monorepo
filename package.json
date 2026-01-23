@@ -1,0 +1,87 @@
+{
+  "name": "bestaff-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "author": "Quang Pham",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tooling/*"
+  ],
+  "packageManager": "pnpm@10.25.0",
+  "scripts": {
+    "dev": "turbo watch dev",
+    "dev:packages": "turbo watch dev --filter \"./packages/*\"",
+    "dev:docs": "turbo watch dev --filter @bestaff/docs",
+    "dev:portal": "turbo watch dev --filter @bestaff/admin-portal",
+    "portal:start": "turbo run start --filter @bestaff/admin-portal",
+    "portal:build": "turbo run build --filter @bestaff/admin-portal",
+    "portal:lint": "turbo run lint --filter @bestaff/admin-portal",
+    "portal:test": "pnpm --filter @bestaff/admin-portal test",
+    "dev:marketing": "turbo watch dev --filter @bestaff/marketing-web",
+    "marketing:start": "turbo run start --filter @bestaff/marketing-web",
+    "marketing:build": "turbo run build --filter @bestaff/marketing-web",
+    "marketing:lint": "turbo run lint --filter @bestaff/marketing-web",
+    "dev:cms": "turbo watch dev --filter @bestaff/cms",
+    "cms:start": "turbo run start --filter @bestaff/cms",
+    "cms:build": "turbo run build --filter @bestaff/cms",
+    "cms:develop": "pnpm --filter @bestaff/cms develop",
+    "build": "turbo run build",
+    "build:apps": "turbo run build --filter=\"./apps/*\"",
+    "build:packages": "turbo run build --filter=\"./packages/*\"",
+    "build:portal": "turbo run build --filter @bestaff/admin-portal",
+    "build:marketing": "turbo run build --filter @bestaff/marketing-web",
+    "build:docs": "turbo run build --filter @bestaff/docs",
+    "test": "turbo run test",
+    "test:watch": "turbo run test -- --watch",
+    "test:coverage": "turbo run test:coverage",
+    "e2e": "turbo run e2e",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "lint:packages": "turbo run lint --filter \"./packages/*\"",
+    "format": "turbo run format",
+    "format:fix": "turbo run format:fix",
+    "check:unused": "knip",
+    "check:unused:fix": "knip --fix",
+    "check-types": "turbo run check-types",
+    "pkg:ui:build": "turbo run build --filter @bestaff/ui",
+    "pkg:logger:build": "turbo run build --filter @bestaff/logger",
+    "generate:component": "turbo gen react-component",
+    "codegen": "turbo run codegen",
+    "clean": "npx turbo run clean && rm -rf node_modules",
+    "clean:workspaces": "npx turbo run clean",
+    "clean:turbo": "rm -rf .turbo && npx turbo run clean",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset version && pnpm -r build && changeset publish",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@bestaff/eslint-config": "workspace:*",
+    "@bestaff/prettier-config": "workspace:*",
+    "@changesets/cli": "catalog:",
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@turbo/gen": "catalog:",
+    "eslint": "catalog:",
+    "husky": "catalog:",
+    "knip": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "prettier": "@bestaff/prettier-config/base"
+}

@@ -1,0 +1,11 @@
+{
+  "extends": "@bestaff/typescript-config/base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "types": [],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "snapshots",
+  "info": {
+    "singularName": "snapshot",
+    "pluralName": "snapshots",
+    "displayName": "Snapshot",
+    "description": "Version snapshots for content rollback"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "version": {
+      "type": "string",
+      "required": true,
+      "maxLength": 50
+    },
+    "hash": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 64
+    },
+    "data": {
+      "type": "json",
+      "required": true
+    },
+    "channel": {
+      "type": "enumeration",
+      "enum": ["marketing", "members", "mobile"],
+      "required": true
+    },
+    "pageSlug": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "notes": {
+      "type": "text"
+    },
+    "createdByUser": {
+      "type": "string",
+      "maxLength": 255
+    }
+  }
+}

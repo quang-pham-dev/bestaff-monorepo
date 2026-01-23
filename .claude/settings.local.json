@@ -1,0 +1,6 @@
+{
+  "enableAllProjectMcpServers": false,
+  "enabledPlugins": {
+    "everything-claude-code@everything-claude-code": true
+  }
+}

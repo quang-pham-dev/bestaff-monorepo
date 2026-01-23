@@ -1,0 +1,127 @@
+{
+  "name": "@bestaff/ui",
+  "version": "0.1.0",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "import": "./dist/hooks/index.js"
+    },
+    "./hooks/*": {
+      "types": "./dist/hooks/*.d.ts",
+      "import": "./dist/hooks/*.js"
+    },
+    "./lib/*": {
+      "types": "./dist/lib/*.d.ts",
+      "import": "./dist/lib/*.js"
+    },
+    "./styles/*": "./src/styles/*"
+  },
+  "files": [
+    "dist",
+    "src/styles"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "generate:component": "turbo gen react-component",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "clean": "rm -rf dist node_modules .turbo"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@bestaff/eslint-config": "workspace:*",
+    "@bestaff/prettier-config": "workspace:*",
+    "@bestaff/typescript-config": "workspace:*",
+    "@testing-library/dom": "catalog:testing",
+    "@testing-library/jest-dom": "catalog:testing",
+    "@testing-library/react": "catalog:testing",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:react19",
+    "@types/react-dom": "catalog:react19",
+    "@vitest/coverage-v8": "catalog:testing",
+    "@vitest/ui": "catalog:testing",
+    "@vitejs/plugin-react": "catalog:vite-ecosystem",
+    "eslint": "catalog:",
+    "jsdom": "catalog:testing",
+    "tailwindcss": "catalog:web-ui",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:vite-ecosystem",
+    "vite-tsconfig-paths": "catalog:vite-ecosystem",
+    "vitest": "catalog:testing"
+  },
+  "dependencies": {
+    "@radix-ui/react-accordion": "catalog:radix-ui",
+    "@radix-ui/react-alert-dialog": "catalog:radix-ui",
+    "@radix-ui/react-aspect-ratio": "catalog:radix-ui",
+    "@radix-ui/react-avatar": "catalog:radix-ui",
+    "@radix-ui/react-checkbox": "catalog:radix-ui",
+    "@radix-ui/react-collapsible": "catalog:radix-ui",
+    "@radix-ui/react-context-menu": "catalog:radix-ui",
+    "@radix-ui/react-dialog": "catalog:radix-ui",
+    "@radix-ui/react-dropdown-menu": "catalog:radix-ui",
+    "@radix-ui/react-hover-card": "catalog:radix-ui",
+    "@radix-ui/react-label": "catalog:radix-ui",
+    "@radix-ui/react-menubar": "catalog:radix-ui",
+    "@radix-ui/react-navigation-menu": "catalog:radix-ui",
+    "@radix-ui/react-popover": "catalog:radix-ui",
+    "@radix-ui/react-progress": "catalog:radix-ui",
+    "@radix-ui/react-radio-group": "catalog:radix-ui",
+    "@radix-ui/react-scroll-area": "catalog:radix-ui",
+    "@radix-ui/react-select": "catalog:radix-ui",
+    "@radix-ui/react-separator": "catalog:radix-ui",
+    "@radix-ui/react-slider": "catalog:radix-ui",
+    "@radix-ui/react-slot": "catalog:radix-ui",
+    "@radix-ui/react-switch": "catalog:radix-ui",
+    "@radix-ui/react-tabs": "catalog:radix-ui",
+    "@radix-ui/react-toggle": "catalog:radix-ui",
+    "@radix-ui/react-toggle-group": "catalog:radix-ui",
+    "@radix-ui/react-tooltip": "catalog:radix-ui",
+    "class-variance-authority": "catalog:web-ui",
+    "clsx": "catalog:web-ui",
+    "cmdk": "catalog:web-ui",
+    "embla-carousel-react": "catalog:web-ui",
+    "input-otp": "catalog:web-ui",
+    "lucide-react": "catalog:web-ui",
+    "next-themes": "catalog:web-ui",
+    "react": "catalog:react19",
+    "react-day-picker": "catalog:web-ui",
+    "react-dom": "catalog:react19",
+    "react-hook-form": "catalog:third-party",
+    "react-resizable-panels": "catalog:web-ui",
+    "recharts": "catalog:web-ui",
+    "sonner": "catalog:web-ui",
+    "tailwind-merge": "catalog:web-ui",
+    "tw-animate-css": "catalog:web-ui",
+    "vaul": "catalog:web-ui"
+  },
+  "prettier": "@bestaff/prettier-config"
+}

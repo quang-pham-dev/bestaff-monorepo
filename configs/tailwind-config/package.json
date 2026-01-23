@@ -1,0 +1,29 @@
+{
+  "name": "@bestaff/tailwind-config",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./theme": "./theme.css",
+    "./postcss-config": "./postcss-config.js"
+  },
+  "scripts": {
+    "clean": "git clean -xdf .cache .turbo node_modules",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "catalog:web-ui",
+    "postcss": "catalog:web-ui",
+    "tailwindcss": "catalog:web-ui"
+  },
+  "devDependencies": {
+    "@bestaff/eslint-config": "workspace:*",
+    "@bestaff/prettier-config": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "prettier": "@bestaff/prettier-config"
+}

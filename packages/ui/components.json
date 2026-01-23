@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@bestaff/ui/components",
+    "utils": "@bestaff/ui/lib/utils",
+    "ui": "@bestaff/ui/components",
+    "lib": "@bestaff/ui/lib",
+    "hooks": "@bestaff/ui/hooks"
+  },
+  "iconLibrary": "lucide"
+}

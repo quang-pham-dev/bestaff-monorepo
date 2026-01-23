@@ -1,0 +1,288 @@
+packages:
+  - apps/*
+  - packages/*
+  - configs/*
+
+# =============================================================================
+# CATALOG DEFINITIONS - Quang Pham Created
+# =============================================================================
+# Default catalog: Core tooling shared across ALL packages
+# Named catalogs: Domain-specific dependencies
+#
+# Naming conventions:
+# - catalog:        → Core tooling (typescript, eslint, prettier, etc.)
+# - catalog:react19 → React 19 ecosystem
+# - catalog:web-ui  → Web UI libraries (Tailwind, styling, icons)
+# - catalog:radix-ui → Radix UI primitives
+# - catalog:vite-ecosystem → Vite build tools
+# - catalog:tanstack-start → TanStack Router/Start
+# - catalog:nextjs  → Next.js framework
+# - catalog:testing → Testing frameworks
+# - catalog:third-party → General utilities
+# - catalog:logger-libs → Pino logging
+# - catalog:eslint-plugins → ESLint ecosystem
+# - catalog:prettier-plugins → Prettier ecosystem
+# - catalog:expo → Expo/React Native
+# - catalog:react-native → React Native core
+# - catalog:react-navigation → React Navigation
+# =============================================================================
+
+catalog:
+  # Build tools
+  '@turbo/gen': ^2.7.5
+  tsup: ^8.5.1
+  turbo: ^2.7.5
+  knip: ^5.82.1
+
+  # TypeScript
+  typescript: 5.9.2
+  '@types/node': ^22.15.3
+
+  # Linting & Formatting
+  '@eslint/js': ^9.39.1
+  eslint: ^9.39.1
+  prettier: ^3.7.4
+
+  # Git hooks
+  husky: ^9.1.7
+  lint-staged: ^16.2.7
+
+  # Changesets
+  '@changesets/cli': ^2.29.7
+  '@commitlint/cli': ^20.1.0
+  '@commitlint/config-conventional': ^20.0.0
+
+  # Babel (for React Native)
+  '@babel/core': ^7.28.5
+
+catalogs:
+  # ---------------------------------------------------------------------------
+  # React 19 Ecosystem
+  # ---------------------------------------------------------------------------
+  react19:
+    react: 19.2.3
+    react-dom: 19.2.3
+    '@types/react': ^19.1.0
+    '@types/react-dom': ^19.1.0
+
+  # ---------------------------------------------------------------------------
+  # Next.js Framework
+  # ---------------------------------------------------------------------------
+  nextjs:
+    next: ^16.1.0
+
+  # ---------------------------------------------------------------------------
+  # Web UI Libraries
+  # ---------------------------------------------------------------------------
+  web-ui:
+    # Tailwind CSS
+    tailwindcss: ^4.0.0
+    '@tailwindcss/postcss': ^4.1.16
+    postcss: ^8.5.6
+
+    # Styling utilities
+    class-variance-authority: 0.7.1
+    clsx: ^2.1.1
+    tailwind-merge: ^3.4.0
+    tw-animate-css: ^1.3.0
+
+    # Icons
+    lucide-react: ^0.561.0
+
+    # UI components
+    cmdk: ^1.1.1
+    embla-carousel-react: ^8.6.0
+    input-otp: ^1.4.2
+    next-themes: ^0.4.6
+    react-day-picker: ^9.13.0
+    react-resizable-panels: ^4.4.1
+    recharts: ^2.15.4
+    sonner: ^2.0.7
+    vaul: ^1.1.2
+
+  # ---------------------------------------------------------------------------
+  # Radix UI Primitives
+  # ---------------------------------------------------------------------------
+  radix-ui:
+    '@radix-ui/react-accordion': ^1.2.12
+    '@radix-ui/react-alert-dialog': ^1.1.15
+    '@radix-ui/react-aspect-ratio': ^1.1.8
+    '@radix-ui/react-avatar': ^1.1.11
+    '@radix-ui/react-checkbox': ^1.3.3
+    '@radix-ui/react-collapsible': ^1.1.12
+    '@radix-ui/react-context-menu': ^2.2.16
+    '@radix-ui/react-dialog': ^1.1.15
+    '@radix-ui/react-dropdown-menu': ^2.1.16
+    '@radix-ui/react-hover-card': ^1.1.15
+    '@radix-ui/react-label': ^2.1.8
+    '@radix-ui/react-menubar': ^1.1.16
+    '@radix-ui/react-navigation-menu': ^1.2.14
+    '@radix-ui/react-popover': ^1.1.15
+    '@radix-ui/react-progress': ^1.1.8
+    '@radix-ui/react-radio-group': ^1.3.8
+    '@radix-ui/react-scroll-area': ^1.2.10
+    '@radix-ui/react-select': ^2.2.6
+    '@radix-ui/react-separator': ^1.1.8
+    '@radix-ui/react-slider': ^1.3.6
+    '@radix-ui/react-slot': ^1.2.4
+    '@radix-ui/react-switch': ^1.2.6
+    '@radix-ui/react-tabs': ^1.1.13
+    '@radix-ui/react-toggle': ^1.1.10
+    '@radix-ui/react-toggle-group': ^1.1.11
+    '@radix-ui/react-tooltip': ^1.2.8
+
+  # ---------------------------------------------------------------------------
+  # Vite Ecosystem
+  # ---------------------------------------------------------------------------
+  vite-ecosystem:
+    vite: ^6.0.0
+    '@vitejs/plugin-react': ^5.0.4
+    '@tailwindcss/vite': ^4.0.6
+    vite-tsconfig-paths: ^6.0.2
+
+  # ---------------------------------------------------------------------------
+  # TanStack Start (Router + SSR)
+  # ---------------------------------------------------------------------------
+  tanstack-start:
+    '@tanstack/react-router': ^1.132.0
+    '@tanstack/react-query': ^5.90.10
+    '@tanstack/react-router-devtools': ^1.132.0
+    '@tanstack/react-router-ssr-query': ^1.131.7
+    '@tanstack/react-start': ^1.132.0
+    '@tanstack/router-plugin': ^1.132.0
+    '@tanstack/react-devtools': ^0.7.0
+    '@tanstack/devtools-vite': ^0.3.11
+    # Note: Vite version for TanStack Start is managed via vite-ecosystem but
+    # some tools might expect it here if explicitly linked.
+    vite: ^6.0.0
+
+  # ---------------------------------------------------------------------------
+  # Testing Frameworks
+  # ---------------------------------------------------------------------------
+  testing:
+    # Vitest
+    vitest: ^3.2.4
+    '@vitest/coverage-v8': ^3.2.4
+    '@vitest/ui': ^3.2.4
+
+    # Jest
+    jest: ^30.2.0
+    jest-environment-jsdom: ^30.2.0
+    jest-expo: ^54.0.13
+    '@types/jest': ^30.0.0
+
+    # Testing Library
+    '@testing-library/react': ^16.0.0
+    '@testing-library/react-native': ^13.3.3
+    '@testing-library/dom': ^10.4.0
+    '@testing-library/jest-dom': ^6.9.1
+
+    # JSDOM
+    jsdom: ^27.0.0
+
+  # ---------------------------------------------------------------------------
+  # Third-party Utilities
+  # ---------------------------------------------------------------------------
+  third-party:
+    '@hookform/resolvers': ^5.2.2
+    react-hook-form: ^7.71.1
+    zod: ^4.1.12
+    react-i18next: ^16.3.5
+    patch-package: ^8.0.1
+
+    # React Native specific
+    '@gorhom/bottom-sheet': ^5.2.6
+    '@gorhom/portal': ^1.0.14
+    '@react-native-async-storage/async-storage': ^2.2.0
+
+  # ---------------------------------------------------------------------------
+  # Logger Libraries (Pino)
+  # ---------------------------------------------------------------------------
+  logger-libs:
+    pino: ^9.9.4
+    pino-abstract-transport: ^2.0.0
+    pino-http: ^10.3.0
+    pino-pretty: ^13.1.1
+    sonic-boom: ^4.0.1
+
+  # ---------------------------------------------------------------------------
+  # ESLint Plugins
+  # ---------------------------------------------------------------------------
+  eslint-plugins:
+    '@react-native/eslint-config': ^0.82.1
+    eslint-config-expo: ~10.0.0
+    eslint-config-prettier: ^10.1.1
+    eslint-plugin-only-warn: ^1.1.0
+    eslint-plugin-react: ^7.37.5
+    eslint-plugin-react-hooks: ^5.2.0
+    eslint-plugin-react-native: ^5.0.0
+    eslint-plugin-storybook: ^10.0.8
+    eslint-plugin-turbo: ^2.6.0
+    '@next/eslint-plugin-next': ^15.1.0
+    globals: ^16.5.0
+    typescript-eslint: ^8.46.3
+
+  # ---------------------------------------------------------------------------
+  # Prettier Plugins
+  # ---------------------------------------------------------------------------
+  prettier-plugins:
+    '@trivago/prettier-plugin-sort-imports': ^6.0.0
+
+  # ---------------------------------------------------------------------------
+  # Expo 54 (React Native)
+  # ---------------------------------------------------------------------------
+  expo:
+    '@expo/vector-icons': ^15.0.3
+    expo: ~54.0.25
+    expo-av: ^16.0.7
+    expo-blur: ^15.0.7
+    expo-constants: ~18.0.10
+    expo-font: ~14.0.9
+    expo-haptics: ~15.0.7
+    expo-image: ~3.0.10
+    expo-linking: ~8.0.9
+    expo-localization: ^17.0.7
+    expo-notifications: ^0.32.13
+    expo-router: ~6.0.15
+    expo-secure-store: ^15.0.7
+    expo-splash-screen: ~31.0.11
+    expo-status-bar: ~3.0.8
+    expo-symbols: ~1.0.7
+    expo-system-ui: ~6.0.8
+    expo-web-browser: ~15.0.9
+
+  # ---------------------------------------------------------------------------
+  # React Native Core
+  # ---------------------------------------------------------------------------
+  react-native:
+    react-native: ^0.81.5
+    react-native-gesture-handler: ^2.28.0
+    react-native-reanimated: ^4.1.1
+    react-native-safe-area-context: ^5.6.0
+    react-native-screens: ^4.16.0
+    react-native-web: ^0.21.0
+    react-native-webview: ^13.16.0
+    react-native-worklets: ^0.7.1
+
+  # ---------------------------------------------------------------------------
+  # React Navigation
+  # ---------------------------------------------------------------------------
+  react-navigation:
+    '@react-navigation/bottom-tabs': ^7.4.0
+    '@react-navigation/elements': ^2.6.3
+    '@react-navigation/native': ^7.1.8
+
+# =============================================================================
+# PNPM Configuration
+# =============================================================================
+linkWorkspacePackages: true
+
+onlyBuiltDependencies:
+  - esbuild
+  - '@swc/core'
+  - better-sqlite3
+  - core-js-pure
+  - sharp
+
+publicHoistPattern:
+  - '@ianvs/prettier-plugin-sort-imports'

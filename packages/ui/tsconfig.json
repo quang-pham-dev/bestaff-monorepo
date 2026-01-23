@@ -1,0 +1,17 @@
+{
+  "extends": "@bestaff/typescript-config/react-library.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [],
+    "baseUrl": ".",
+    "paths": {
+      "@bestaff/ui/*": ["./src/*"],
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["src", "tests"],
+  "exclude": ["node_modules", "dist"]
+}
