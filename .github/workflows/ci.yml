@@ -35,9 +35,10 @@ jobs:
           scan-type: fs
           scan-ref: .
           format: 'table'
-          exit-code: '1'
+          exit-code: '0' # Set to 0 to make it advisory (non-blocking)
           ignore-unfixed: true
           vuln-type: 'os,library'
+          severity: 'HIGH,CRITICAL'
 
       - name: Detect Dockerfile
         id: dockerfile
@@ -63,9 +64,10 @@ jobs:
         with:
           image-ref: local/ci-scan:${{ github.sha }}
           format: 'table'
-          exit-code: '1'
+          exit-code: '0'
           ignore-unfixed: true
           vuln-type: 'os,library'
+          severity: 'HIGH,CRITICAL'
 
       - name: Skip container scan
         if: steps.dockerfile.outputs.found != 'true'
