@@ -32,14 +32,28 @@ permissions:
   issues: write
 
 jobs:
+  setup:
+    name: Setup Matrix
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.set-matrix.outputs.apps }}
+    steps:
+      - id: set-matrix
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.target }}" = "all" ] || [ -z "${{ inputs.target }}" ]; then
+            echo 'apps=["marketing-web", "admin-portal", "members-web"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "apps=[\"${{ inputs.target }}\"]" >> "$GITHUB_OUTPUT"
+          fi
+
   e2e-web:
     name: E2E Tests - ${{ matrix.app }}
     runs-on: ubuntu-latest
-    if: ${{ inputs.target == 'all' || inputs.target == matrix.app || github.event_name == 'schedule' }}
+    needs: setup
     strategy:
-      fail-fast: false # Continue testing even if one app fails
+      fail-fast: false
       matrix:
-        app: [marketing-web, admin-portal, members-web]
+        app: ${{ fromJson(needs.setup.outputs.apps) }}
         browser: [chromium, firefox]
 
     steps:
