@@ -105,14 +105,20 @@ See:
 
 - [OWNERSHIP_PLAYBOOK.md](./docs/OWNERSHIP_PLAYBOOK.md)
 
-## Versioning and Release Cadence
+## Versioning and Release
 
-- Versioning uses Changesets and Semantic Versioning.
-- Release cadence is defined centrally with emergency hotfix support.
+The project uses [Changesets](https://github.com/changesets/changesets) for automated versioning.
+
+1.  **Add Changeset**: Run `pnpm changeset` in your feature branch.
+2.  **Versioning**: Merging to `main` triggers an automated **Version PR**.
+3.  **Release**: Merging the **Version PR** + a manual **Publish** trigger (via GitHub Actions) finishes the release.
+
+See [RELEASE_PROCESS.md](./docs/RELEASE_PROCESS.md) for details.
 
 See:
 
 - [RELEASE_PLAYBOOK.md](./docs/RELEASE_PLAYBOOK.md)
+- [RELEASE_PROCESS.md](./docs/RELEASE_PROCESS.md)
 
 ## Documentation
 

@@ -50,11 +50,21 @@ graph LR
     end
 ```
 
-1. **Changesets**: Developers add a changeset for every PR that warrants a version bump
-2. **Versioning**: Dependencies are updated, versions are bumped, and changelogs are written
-3. **Publishing**: Packages are built, deployed, and git tags are created
+1. **Changesets**: Developers add a changeset for every PR that warrants a version bump.
+2. **Versioning (Automated)**: After merging a PR to `main`, GitHub Actions automatically creates a "Version Packages" PR that bumps versions and updates CHANGELOGs.
+3. **Publishing (Automated + Approved)**: After merging the "Version Packages" PR, the Release workflow auto-publishes and creates Git Tags, gated by environment approval.
 
-### 1.2 When to Create a Changeset
+### 1.2 Manual vs. Automated Matrix
+
+| Step                        | Type         | Action / Trigger                                        | Responsible    |
+| :-------------------------- | :----------- | :------------------------------------------------------ | :------------- |
+| **Add Changeset**           | ✍️ Manual    | `pnpm changeset` during feature development             | Developer      |
+| **Create Version PR**       | 🤖 Automated | Merge feature PR into `main` branch                     | GitHub Actions |
+| **Review/Merge Version PR** | 🧐 Manual    | Approving and merging the "Version Packages" PR         | Release Owner  |
+| **Publish / Tagging**       | 🚀 Automated | Auto-publish after Version PR merge (approval required) | Release Owner  |
+| **App Deployment**          | ☁️ Automated | Push/Merge into `main` (feature or version PR)          | Vercel         |
+
+### 1.3 When to Create a Changeset
 
 Create a changeset when you make changes that:
 
@@ -391,14 +401,14 @@ Our CI pipeline verifies changesets:
 # .github/workflows/ci.yml
 - name: Verify Changeset
   run: |
-    if git diff --name-only origin/main | grep -E '^(packages|apps)/'; then
-      pnpm changeset status
+    if git diff --name-only origin/main...HEAD | grep -E '^(packages|apps)/'; then
+      pnpm changeset status --since origin/main
     fi
 ```
 
 ### 6.2 Version PR Automation
 
-Consider using the Changesets GitHub Action for automated version PRs:
+Use the Changesets GitHub Action for automated version PRs:
 
 ```yaml
 # .github/workflows/release.yml
@@ -434,13 +444,39 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-### 6.3 Deployment Triggers
+### 6.3 Auto Publish (Approved)
 
-| Event               | Action                    |
-| ------------------- | ------------------------- |
-| PR merged to `main` | Vercel deploys preview    |
-| Version PR merged   | Vercel deploys production |
-| Git tag pushed      | Release notes generated   |
+Publishing is automatic after the Version PR merges and is gated by a protected environment:
+
+```yaml
+# .github/workflows/release.yml
+on:
+  workflow_run:
+    workflows: ['CI']
+    types: [completed]
+
+jobs:
+  publish:
+    environment: production
+    steps:
+      - name: Publish packages
+        uses: changesets/action@v1
+        with:
+          publish: pnpm release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+```
+
+### 6.4 Deployment Triggers
+
+| Event                | Action                                |
+| -------------------- | ------------------------------------- |
+| PR merged to `main`  | Vercel deploys preview                |
+| CI success on `main` | Release workflow runs                 |
+| Version PR merged    | Publish auto-runs (approval required) |
+| Publish approved     | Packages released + tags              |
+| Git tag pushed       | Deployments/release notes             |
 
 ---
 

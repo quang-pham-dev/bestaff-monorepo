@@ -35,6 +35,7 @@
     "test": "turbo run test",
     "test:watch": "turbo run test:watch",
     "test:coverage": "turbo run test:coverage",
+    "check:coverage": "node scripts/check-coverage.js",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "lint:packages": "turbo run lint --filter \"./packages/*\"",
@@ -53,6 +54,13 @@
     "version-packages": "changeset version",
     "release": "turbo run build && changeset publish",
     "release:full": "changeset version && turbo run build && changeset publish",
+    "e2e": "pnpm --filter @bestaff/e2e-web test",
+    "e2e:ui": "pnpm --filter @bestaff/e2e-web test:ui",
+    "e2e:headed": "pnpm --filter @bestaff/e2e-web test:headed",
+    "e2e:debug": "pnpm --filter @bestaff/e2e-web test:debug",
+    "e2e:marketing": "pnpm --filter @bestaff/e2e-web test:marketing",
+    "e2e:admin": "pnpm --filter @bestaff/e2e-web test:admin",
+    "e2e:members": "pnpm --filter @bestaff/e2e-web test:members",
     "prepare": "husky"
   },
   "devDependencies": {

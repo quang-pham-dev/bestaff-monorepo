@@ -4,11 +4,13 @@ This directory contains CI/CD workflows for the Bestaff monorepo.
 
 ## 📋 Workflows Overview
 
-| Workflow        | File              | Trigger                       | Status      |
-| --------------- | ----------------- | ----------------------------- | ----------- |
-| **CI**          | `ci.yml`          | Push/PR to `main`             | ✅ Active   |
-| **Release**     | `release.yml`     | Push/Manual on `main`         | ✅ Active   |
-| **Deploy Docs** | `deploy-docs.yml` | Push to `main` (docs changes) | ⏸️ Disabled |
+| Workflow            | File                 | Trigger                                          | Status    |
+| ------------------- | -------------------- | ------------------------------------------------ | --------- |
+| **CI**              | `ci.yml`             | Push/PR to `main`                                | ✅ Active |
+| **Release**         | `release.yml`        | CI success on push to `main`                     | ✅ Active |
+| **Deploy Web Apps** | `deploy-web.yml`     | Manual (`workflow_dispatch`)                     | ✅ Active |
+| **E2E Monitoring**  | `e2e-monitoring.yml` | Scheduled (daily) / Manual (`workflow_dispatch`) | ✅ Active |
+| **CodeQL**          | `codeql.yml`         | Push/PR to `main` + weekly schedule              | ✅ Active |
 
 ---
 
@@ -22,26 +24,41 @@ Continuous Integration pipeline that runs on every push and pull request to ensu
 
 ```mermaid
 graph LR
-    A[lint-and-typecheck] --> B[build]
-    B --> C[test]
+    A[security] --> B[lint]
+    A --> C[typecheck]
+    B --> D[build]
+    C --> D
+    D --> E[test]
 ```
 
-#### 1. Lint & Type Check
+#### 1. Security Checks
+
+- Runs dependency review on pull requests
+- Runs Trivy filesystem scan for OS and dependency vulnerabilities
+- Detects Dockerfiles and runs Trivy image scans
+- Skips container scan when no Dockerfile is present
+
+#### 2. Lint
 
 - Runs ESLint across all workspaces
-- Performs TypeScript type checking
 - **Fails fast** if code quality issues are found
+- Verifies changesets for PRs that modify `apps/**` or `packages/**`
 
-#### 2. Build Packages
+#### 3. Type Check
+
+- Runs TypeScript checks across all workspaces
+
+#### 4. Build Packages
 
 - Builds all packages in `packages/*` directory
 - Ensures all shared packages compile correctly
-- Runs after lint passes
+- Runs after lint and type check pass
 
-#### 3. Run Tests
+#### 5. Run Tests
 
 - Executes test suites across workspaces
 - Runs after build completes successfully
+- Runs in a matrix across apps and packages
 
 ### Configuration
 
@@ -50,6 +67,7 @@ graph LR
 | Node.js Version | From `.nvmrc` (v22.20.0)             |
 | Package Manager | pnpm 10.25.0                         |
 | Concurrency     | Cancels previous runs on same branch |
+| Caching         | pnpm store + Turbo cache             |
 
 ### Triggers
 
@@ -71,60 +89,81 @@ None - this workflow uses no external secrets.
 
 ### Purpose
 
-Creates a version PR from Changesets on every push to `main` (or manual trigger). This keeps trunk-based releases predictable and reviewable.
+Creates a version PR from Changesets when CI succeeds on `main`, and publishes when a release commit (version + changelog changes) lands on `main`.
 
 ### Behavior
 
+- Triggered by the `CI` workflow completing successfully on `main`.
 - If changesets are present, a release PR is opened with version bumps and changelog updates.
-- If no changesets are present, no PR is created.
+- If no changesets are present and the commit updates `package.json` or `CHANGELOG.md`, it publishes packages.
 
 ### Required Secrets
 
-None (uses `GITHUB_TOKEN`).
+- `GITHUB_TOKEN` (provided by Actions)
+- `NPM_TOKEN` (required for publish)
+- Publishing job requires `production` environment approval (GitHub env rules)
 
 ---
 
-## 📚 Deploy Docs Workflow (`deploy-docs.yml`)
+## 📦 Deploy Web Apps Workflow (`deploy-web.yml`)
 
-### Status: ⏸️ **DISABLED**
+### Purpose
 
-This workflow is currently disabled because the referenced documentation app (`apps/docs`) does not exist in the repository.
+Manually deploys selected web apps to Vercel by environment.
 
-### Current Apps in Repository
+### Behavior
 
-- `apps/marketing-web` - Marketing site (Next.js)
-- `apps/admin-portal` - Internal portal (Vite)
-- `apps/members-web` - Members site (Next.js)
-- `apps/strapi-cms` - CMS (Strapi)
+- Triggered via `workflow_dispatch` with inputs:
+  - `app`: `marketing-web`, `admin-portal`, `members-web`, `strapi-cms`, or `all`
+  - `environment`: `production`, `staging`, `development`
+- Builds the selected app with Turbo and deploys to Vercel.
+- Strapi CMS deployment is a placeholder (build only, deployment TODO).
 
-### To Enable This Workflow
+### Required Secrets
 
-1. **Create a documentation app** (recommended options):
-   - [Docusaurus](https://docusaurus.io/) - React-based docs framework
-   - [VitePress](https://vitepress.dev/) - Vue-powered static site generator
-   - [Nextra](https://nextra.site/) - Next.js based docs theme
+| Secret                        | Description                     |
+| ----------------------------- | ------------------------------- |
+| `VERCEL_TOKEN`                | API token for Vercel deployment |
+| `VERCEL_ORG_ID`               | Vercel organization ID          |
+| `VERCEL_MARKETING_PROJECT_ID` | Marketing web project ID        |
+| `VERCEL_ADMIN_PROJECT_ID`     | Admin portal project ID         |
+| `VERCEL_MEMBERS_PROJECT_ID`   | Members web project ID          |
 
-2. **Update workflow configuration**:
+---
 
-   ```yaml
-   paths:
-     - 'apps/docs/**' # Update to your docs app path
-   ```
+## 🧪 E2E Monitoring Workflow (`e2e-monitoring.yml`)
 
-3. **Configure Vercel secrets** (required):
-   - `VERCEL_TOKEN` - Vercel API token
-   - `VERCEL_ORG_ID` - Your Vercel organization ID
-   - `VERCEL_PROJECT_ID` - Your Vercel project ID
+### Purpose
 
-4. **Remove the `if: false` condition** from the job
+Runs scheduled and manual Playwright E2E tests against live environments and reports results.
 
-### Required Secrets (when enabled)
+### Behavior
 
-| Secret              | Description                     | How to Get                                                                |
-| ------------------- | ------------------------------- | ------------------------------------------------------------------------- |
-| `VERCEL_TOKEN`      | API token for Vercel deployment | [Vercel Dashboard → Settings → Tokens](https://vercel.com/account/tokens) |
-| `VERCEL_ORG_ID`     | Organization/Team ID            | Found in `.vercel/project.json` after `vercel link`                       |
-| `VERCEL_PROJECT_ID` | Project ID                      | Found in `.vercel/project.json` after `vercel link`                       |
+- Scheduled daily at 07:00 UTC and manually triggerable.
+- Matrix runs for `marketing-web`, `admin-portal`, `members-web` on Chromium + Firefox.
+- Uploads test artifacts and HTML reports.
+- Creates a GitHub Issue on scheduled failures.
+
+### Required Secrets
+
+None (optional Slack webhook is commented out).
+
+---
+
+## 🔐 CodeQL Workflow (`codeql.yml`)
+
+### Purpose
+
+Runs GitHub CodeQL analysis for JavaScript/TypeScript and uploads findings to the Security tab.
+
+### Behavior
+
+- Triggers on push/PR to `main` and a weekly schedule.
+- Uses `github/codeql-action` with autobuild.
+
+### Required Secrets
+
+None.
 
 ---
 

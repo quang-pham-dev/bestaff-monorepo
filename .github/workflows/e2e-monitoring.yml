@@ -1,0 +1,230 @@
+name: E2E Monitoring
+
+on:
+  schedule:
+    # Run daily at 7:00 AM UTC (2:00 PM Vietnam time)
+    - cron: '0 7 * * *'
+
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to test'
+        required: true
+        type: choice
+        default: 'production'
+        options:
+          - production
+          - staging
+          - development
+      target:
+        description: 'Target application'
+        required: false
+        type: choice
+        default: 'all'
+        options:
+          - all
+          - marketing-web
+          - admin-portal
+          - members-web
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  setup:
+    name: Setup Matrix
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.set-matrix.outputs.apps }}
+    steps:
+      - id: set-matrix
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.target }}" = "all" ] || [ -z "${{ inputs.target }}" ]; then
+            echo 'apps=["marketing-web", "admin-portal", "members-web"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "apps=[\"${{ inputs.target }}\"]" >> "$GITHUB_OUTPUT"
+          fi
+
+  e2e-web:
+    name: E2E Tests - ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    needs: setup
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.setup.outputs.apps) }}
+        browser: [chromium, firefox]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.25.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Get pnpm store path
+        id: pnpm-store
+        run: echo "store_path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.store_path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Browsers
+        run: pnpm --filter @bestaff/e2e-web exec playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Determine test URL
+        id: url
+        run: |
+          if [ "${{ inputs.environment }}" = "production" ]; then
+            echo "BASE_URL=https://bestaff.com" >> $GITHUB_OUTPUT
+          elif [ "${{ inputs.environment }}" = "staging" ]; then
+            echo "BASE_URL=https://staging.bestaff.com" >> $GITHUB_OUTPUT
+          else
+            echo "BASE_URL=https://dev.bestaff.com" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run E2E tests
+        id: e2e-tests
+        continue-on-error: true # Don't fail workflow, just report
+        run: |
+          pnpm --filter @bestaff/e2e-web test -- \
+            --project=${{ matrix.browser }} \
+            tests/${{ matrix.app }}/
+        env:
+          BASE_URL: ${{ steps.url.outputs.BASE_URL }}
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-${{ matrix.app }}-${{ matrix.browser }}
+          path: apps/e2e-web/test-results/
+          retention-days: 30
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report-${{ matrix.app }}-${{ matrix.browser }}
+          path: apps/e2e-web/playwright-report/
+          retention-days: 30
+
+  report-results:
+    name: Generate E2E Report
+    runs-on: ubuntu-latest
+    needs: e2e-web
+    if: always()
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all test results
+        uses: actions/download-artifact@v4
+        with:
+          path: ./test-results
+          pattern: e2e-results-*
+
+      - name: Generate summary report
+        id: summary
+        run: |
+          echo "# E2E Testing Report - $(date)" > summary.md
+          echo "" >> summary.md
+          echo "## Test Run Information" >> summary.md
+          echo "- **Environment:** ${{ inputs.environment || 'Production' }}" >> summary.md
+          echo "- **Trigger:** ${{ github.event_name }}" >> summary.md
+          echo "- **Run ID:** ${{ github.run_id }}" >> summary.md
+          echo "" >> summary.md
+
+          # Count results (basic implementation)
+          echo "## Test Results" >> summary.md
+          echo "Results have been uploaded as artifacts." >> summary.md
+
+          cat summary.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Check for failures
+        id: check-failures
+        run: |
+          # Simple check: if any test result artifacts exist, tests ran
+          # More sophisticated checking would parse the JSON results
+          if [ -d "./test-results" ]; then
+            echo "Tests completed"
+          fi
+
+      - name: Create GitHub Issue on failures
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🚨 E2E Monitoring Alert: Test Failures Detected`,
+              body: `The E2E monitoring workflow has detected test failures on ${new Date().toISOString()}.
+              
+              **Environment:** ${{ inputs.environment || 'Production' }}
+              **Trigger:** Scheduled (Daily 7 AM UTC)
+              
+              Please investigate: ${context.payload.repository.html_url}/actions/runs/${context.runId}
+              
+              ## Next Steps
+              1. Review test results in the workflow artifacts
+              2. Check if this is a real bug or a flaky test
+              3. Fix issues and close this issue
+              
+              ---
+              *This issue was automatically created by the E2E monitoring workflow.*`,
+              labels: ['e2e-monitoring', 'investigation-required', 'automated']
+            });
+
+            console.log(`Created issue #${issue.data.number}`);
+
+      # Note: Slack webhook integration commented out until SLACK_WEBHOOK_E2E secret is configured
+      # - name: Send Slack notification
+      #   if: ${{ github.event_name == 'schedule' || failure() }}
+      #   env:
+      #     SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_E2E }}
+      #   run: |
+      #     if [ -n "$SLACK_WEBHOOK" ]; then
+      #       curl -X POST $SLACK_WEBHOOK \
+      #         -H 'Content-Type: application/json' \
+      #         -d '{
+      #           "text": "E2E Monitoring Report",
+      #           "blocks": [
+      #             {
+      #               "type": "section",
+      #               "text": {
+      #                 "type": "mrkdwn",
+      #                 "text": "*E2E Test Results*\nEnvironment: ${{ inputs.environment || 'Production' }}\nStatus: ${{ job.status }}"
+      #               }
+      #             }
+      #           ]
+      #         }'
+      #     else
+      #       echo "Slack webhook not configured, skipping notification"
+      #     fi

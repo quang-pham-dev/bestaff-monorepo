@@ -1089,7 +1089,8 @@ jobs:
 
 ### 12.1 Dependency Security
 
-- **Dependabot**: Automated security updates
+<!-- - **Dependabot**: Automated security updates -->
+
 - **pnpm audit**: Regular dependency audits
 - **Knip**: Detect unused dependencies
 

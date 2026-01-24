@@ -30,7 +30,8 @@ Use this checklist for every release. Keep it in the release PR description.
 
 ## 4. Build and Publish
 
-- [ ] `pnpm release` executed on `main`
+- [ ] Version PR merged on `main`
+- [ ] Release workflow auto-triggered (approval required)
 - [ ] Build succeeded (`turbo run build`)
 - [ ] Git tags created
 - [ ] Artifacts or deploys completed
