@@ -3,6 +3,6 @@ import { config as baseConfig } from '@bestaff/eslint-config/react-internal-libr
 export default [
   ...baseConfig,
   {
-    ignores: ['prettier.config.js', 'routeTree.gen.ts'],
+    ignores: ['prettier.config.js', 'routeTree.gen.ts', 'coverage'],
   },
 ];
