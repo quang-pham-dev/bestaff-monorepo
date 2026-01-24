@@ -62,12 +62,12 @@ graph LR
 
 ### Configuration
 
-| Setting         | Value                                |
-| --------------- | ------------------------------------ |
-| Node.js Version | From `.nvmrc` (v22.20.0)             |
-| Package Manager | pnpm 10.25.0                         |
-| Concurrency     | Cancels previous runs on same branch |
-| Caching         | pnpm store + Turbo cache             |
+| Setting         | Value                                     |
+| --------------- | ----------------------------------------- |
+| Node.js Version | From `.nvmrc` (v22.20.0)                  |
+| Package Manager | pnpm 10.25.0                              |
+| Concurrency     | Cancels previous runs on PR branches only |
+| Caching         | pnpm store + Turbo cache                  |
 
 ### Triggers
 
