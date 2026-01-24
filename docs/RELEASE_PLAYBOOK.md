@@ -22,13 +22,13 @@ This playbook acts as a central hub for all release-related documentation and pr
 
 ## 🛠 Related Documentation
 
-| Reference                                                                     | Scope          | Description                                                |
-| :---------------------------------------------------------------------------- | :------------- | :--------------------------------------------------------- |
-| [Release Process](./RELEASE_PROCESS.md)                                       | **Deep Dive**  | Detailed technical workflow for Changesets and Versioning. |
-| [Trunk-Based Development](./EXPERIMENTAL-TRUNK-BASED-DEVELOPMENT_PLAYBOOK.md) | **Strategy**   | Our core branching philosophy (Hybrid TBD).                |
-| [Release Checklist](./RELEASE_CHECKLIST.md)                                   | **Execution**  | Step-by-step verification before/after production push.    |
-| [Release Guild](./RELEASE_GUILD.md)                                           | **Governance** | Team-specific roles and responsibilities during releases.  |
-| [Branch Strategy](./BRANCHING_STRATEGY_PLAYBOOK.md)                           | **Guidelines** | General branch naming and PR lifecycle rules.              |
+| Reference                                                            | Scope          | Description                                                |
+| :------------------------------------------------------------------- | :------------- | :--------------------------------------------------------- |
+| [Release Process](./RELEASE_PROCESS.md)                              | **Deep Dive**  | Detailed technical workflow for Changesets and Versioning. |
+| [Trunk-Based Development](./EXPERIMENTAL-TRUNK-BASED-DEVELOPMENT.md) | **Strategy**   | Our core branching philosophy (Hybrid TBD).                |
+| [Release Checklist](./RELEASE_CHECKLIST.md)                          | **Execution**  | Step-by-step verification before/after production push.    |
+| [Release Guild](./RELEASE_GUILD.md)                                  | **Governance** | Team-specific roles and responsibilities during releases.  |
+| [Branch Strategy](./BRANCHING_STRATEGY_PLAYBOOK.md)                  | **Guidelines** | General branch naming and PR lifecycle rules.              |
 
 ---
 

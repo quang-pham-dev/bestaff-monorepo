@@ -210,7 +210,7 @@ bestaff-monorepo/
 ├── packages/          # Shared packages (2 current + more planned)
 ├── configs/           # Development tooling (4)
 ├── specs/             # Technical specifications
-└──               # Documentation
+└── docs/              # Documentation
 ```
 
 ### 3.3 Workspace Configuration
