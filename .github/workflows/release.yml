@@ -34,7 +34,7 @@ jobs:
       - name: Detect changesets
         id: changesets
         run: |
-          if ls .changeset/*.md >/dev/null 2>&1; then
+          if find .changeset -name "*.md" ! -name "README.md" | grep -q .; then
             echo "found=true" >> "$GITHUB_OUTPUT"
           else
             echo "found=false" >> "$GITHUB_OUTPUT"
