@@ -48,10 +48,19 @@ jobs:
             exit 0
           fi
 
-          files=$(git diff --name-only ${{ github.event.workflow_run.head_sha }}^!)
-          if echo "$files" | grep -E '(^|/)(package\\.json|CHANGELOG\\.md)$' >/dev/null; then
+          echo "Checking files in commit: ${{ github.event.workflow_run.head_sha }}"
+          files=$(git diff-tree --no-commit-id --name-only -r ${{ github.event.workflow_run.head_sha }})
+          echo "Files changed:"
+          echo "$files"
+
+          msg=$(git log -1 --format=%s ${{ github.event.workflow_run.head_sha }})
+          echo "Commit message: $msg"
+
+          if echo "$files" | grep -E '(package\.json|CHANGELOG\.md)$' >/dev/null || [[ "$msg" == *"chore(release): version packages"* ]]; then
+            echo "Release commit detected!"
             echo "is_release=true" >> "$GITHUB_OUTPUT"
           else
+            echo "Not a release commit."
             echo "is_release=false" >> "$GITHUB_OUTPUT"
           fi
 
