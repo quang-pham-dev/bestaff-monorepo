@@ -55,11 +55,7 @@ This commits versions and changelogs to `main`.
 
 ### Step 6: Publish Release
 
-From `main`:
-
-```bash
-pnpm release
-```
+When the Version PR is merged, the **Release** workflow auto-runs. Approve the `production` environment gate to proceed.
 
 This builds and publishes (or skips publish for private packages) and creates git tags.
 

@@ -41,7 +41,7 @@ We leverage **Trunk-Based Development** combined with **Changesets** for automat
 1. **Develop**: Short-lived feature branches merge to `main`.
 2. **Changeset**: Every PR includes a `.changeset` file describing the impact.
 3. **Version**: Platform Team merges the automated "Version Packages" PR.
-4. **Deploy**: CI/CD triggers production deployments based on new Git Tags.
+4. **Publish/Deploy**: When the Version PR is merged, the Release workflow auto-publishes (with environment approval) and creates git tags; downstream deployments can track those tags.
 
 ### 2. Versioning Standard
 
@@ -61,7 +61,7 @@ Hotfixes are treated as priority patches to the Trunk (`main`).
 
 1. Create `fix/<issue-id>` from `main`.
 2. Merge to `main` via PR (expedited).
-3. Changeset triggers automated tagging and deployment.
+3. Version PR merge triggers publish and tagging after approval.
 
 ### 2. Rollback Procedures
 
