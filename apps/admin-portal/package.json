@@ -39,6 +39,7 @@
     "@bestaff/eslint-config": "workspace:*",
     "@bestaff/prettier-config": "workspace:*",
     "@bestaff/typescript-config": "workspace:*",
+    "@bestaff/vitest-config": "workspace:*",
     "@tanstack/devtools-vite": "catalog:tanstack-start",
     "@testing-library/dom": "catalog:testing",
     "@testing-library/react": "catalog:testing",
@@ -56,5 +57,5 @@
     "vitest": "catalog:testing",
     "@testing-library/jest-dom": "catalog:testing"
   },
-  "prettier": "@bestaff/prettier-config"
+  "prettier": "@bestaff/prettier-config/base"
 }

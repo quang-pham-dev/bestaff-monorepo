@@ -25,5 +25,5 @@
     "prettier": "catalog:",
     "typescript": "catalog:"
   },
-  "prettier": "@bestaff/prettier-config"
+  "prettier": "@bestaff/prettier-config/base"
 }

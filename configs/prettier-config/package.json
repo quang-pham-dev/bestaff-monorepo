@@ -11,8 +11,13 @@
     "./base": "./base.js",
     "./react-native-library": "./react-native-library.js"
   },
+  "dependencies": {
+    "@trivago/prettier-plugin-sort-imports": "catalog:prettier-plugins"
+  },
+  "peerDependencies": {
+    "prettier": ">=3.0.0"
+  },
   "devDependencies": {
-    "@trivago/prettier-plugin-sort-imports": "catalog:prettier-plugins",
     "prettier": "catalog:"
   }
 }

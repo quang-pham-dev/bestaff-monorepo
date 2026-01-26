@@ -8,6 +8,8 @@
     "build": "storybook build -o dist",
     "preview": "npx serve dist",
     "lint": "eslint . --max-warnings 0",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
     "clean": "rm -rf dist node_modules .turbo"
   },
   "dependencies": {
@@ -17,6 +19,7 @@
   },
   "devDependencies": {
     "@bestaff/eslint-config": "workspace:*",
+    "@bestaff/prettier-config": "workspace:*",
     "@bestaff/typescript-config": "workspace:*",
     "@chromatic-com/storybook": "catalog:storybook",
     "@storybook/addon-a11y": "catalog:storybook",
@@ -35,5 +38,5 @@
     "typescript": "catalog:",
     "vite": "catalog:vite-ecosystem"
   },
-  "prettier": "@bestaff/prettier-config"
+  "prettier": "@bestaff/prettier-config/base"
 }

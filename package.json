@@ -6,7 +6,7 @@
   "workspaces": [
     "apps/*",
     "packages/*",
-    "tooling/*"
+    "configs/*"
   ],
   "packageManager": "pnpm@10.25.0",
   "scripts": {

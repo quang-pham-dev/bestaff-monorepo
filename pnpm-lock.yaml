@@ -435,6 +435,9 @@ importers:
       '@bestaff/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript-config
+      '@bestaff/vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest-config
       '@tanstack/devtools-vite':
         specifier: catalog:tanstack-start
         version: 0.3.12(vite@6.4.1(@types/node@22.19.7)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))
@@ -517,6 +520,9 @@ importers:
       '@bestaff/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript-config
+      '@bestaff/vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest-config
       '@testing-library/dom':
         specifier: catalog:testing
         version: 10.4.1
@@ -587,6 +593,9 @@ importers:
       '@bestaff/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript-config
+      '@bestaff/vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest-config
       '@testing-library/dom':
         specifier: catalog:testing
         version: 10.4.1
@@ -651,6 +660,9 @@ importers:
       '@bestaff/eslint-config':
         specifier: workspace:*
         version: link:../../configs/eslint-config
+      '@bestaff/prettier-config':
+        specifier: workspace:*
+        version: link:../../configs/prettier-config
       '@bestaff/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript-config
@@ -730,6 +742,12 @@ importers:
         specifier: ^6.0.0
         version: 6.3.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     devDependencies:
+      '@bestaff/prettier-config':
+        specifier: workspace:*
+        version: link:../../configs/prettier-config
+      '@bestaff/vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest-config
       '@types/minimatch':
         specifier: ^6.0.0
         version: 6.0.0
@@ -801,10 +819,11 @@ importers:
         version: 8.53.1(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.2)
 
   configs/prettier-config:
-    devDependencies:
+    dependencies:
       '@trivago/prettier-plugin-sort-imports':
         specifier: catalog:prettier-plugins
         version: 6.0.2(prettier@3.8.1)
+    devDependencies:
       prettier:
         specifier: 'catalog:'
         version: 3.8.1
@@ -887,6 +906,9 @@ importers:
       '@bestaff/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript-config
+      '@bestaff/vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest-config
       '@types/node':
         specifier: 'catalog:'
         version: 22.19.7
@@ -1050,6 +1072,9 @@ importers:
       '@bestaff/typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript-config
+      '@bestaff/vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest-config
       '@testing-library/dom':
         specifier: catalog:testing
         version: 10.4.1
@@ -15421,7 +15446,7 @@ snapshots:
       '@strapi/design-system': 2.0.1(@babel/runtime@7.28.6)(@codemirror/autocomplete@6.20.0)(@codemirror/language@6.12.1)(@codemirror/lint@6.9.2)(@codemirror/search@6.6.0)(@codemirror/state@6.5.4)(@codemirror/theme-one-dark@6.1.3)(@codemirror/view@6.39.11)(@strapi/icons@2.0.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(@types/react-dom@18.3.7(@types/react@18.3.27))(@types/react@18.3.27)(codemirror@5.65.20)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@strapi/icons': 2.0.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@strapi/permissions': 5.33.1
-      '@strapi/types': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.4.4)
+      '@strapi/types': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.9.3)
       '@strapi/typescript-utils': 5.33.1
       '@strapi/utils': 5.33.1
       '@testing-library/dom': 10.4.1
@@ -15619,7 +15644,7 @@ snapshots:
       '@strapi/database': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)
       '@strapi/design-system': 2.0.1(@babel/runtime@7.28.6)(@codemirror/autocomplete@6.20.0)(@codemirror/language@6.12.1)(@codemirror/lint@6.9.2)(@codemirror/search@6.6.0)(@codemirror/state@6.5.4)(@codemirror/theme-one-dark@6.1.3)(@codemirror/view@6.39.11)(@strapi/icons@2.0.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(@types/react-dom@18.3.7(@types/react@18.3.27))(@types/react@18.3.27)(codemirror@5.65.20)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@strapi/icons': 2.0.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
-      '@strapi/types': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.4.4)
+      '@strapi/types': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.9.3)
       '@strapi/utils': 5.33.1
       date-fns: 2.30.0
       date-fns-tz: 2.0.1(date-fns@2.30.0)
@@ -15720,7 +15745,7 @@ snapshots:
       '@strapi/generators': 5.33.1(@types/node@20.19.30)
       '@strapi/logger': 5.33.1
       '@strapi/permissions': 5.33.1
-      '@strapi/types': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.4.4)
+      '@strapi/types': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.9.3)
       '@strapi/typescript-utils': 5.33.1
       '@strapi/utils': 5.33.1
       '@vercel/stega': 0.1.2
@@ -16155,7 +16180,7 @@ snapshots:
       '@strapi/openapi': 5.33.1
       '@strapi/permissions': 5.33.1
       '@strapi/review-workflows': 5.33.1(91373b855d3e0827f75ce5072cc30f81)
-      '@strapi/types': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.4.4)
+      '@strapi/types': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.9.3)
       '@strapi/typescript-utils': 5.33.1
       '@strapi/upload': 5.33.1(922b2507bbab06657d77b9e554a390f9)
       '@strapi/utils': 5.33.1
@@ -16258,36 +16283,6 @@ snapshots:
       - webpack-cli
       - webpack-dev-server
       - webpack-plugin-serve
-
-  '@strapi/types@5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.4.4)':
-    dependencies:
-      '@casl/ability': 6.5.0
-      '@koa/cors': 5.0.0
-      '@koa/router': 12.0.2
-      '@strapi/database': 5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)
-      '@strapi/logger': 5.33.1
-      '@strapi/permissions': 5.33.1
-      '@strapi/utils': 5.33.1
-      commander: 8.3.0
-      json-logic-js: 2.0.5
-      koa: 2.16.1
-      koa-body: 6.0.1
-      node-schedule: 2.1.1
-      typedoc: 0.25.10(typescript@5.4.4)
-      typedoc-github-wiki-theme: 1.1.0(typedoc-plugin-markdown@3.17.1(typedoc@0.25.10(typescript@5.9.3)))(typedoc@0.25.10(typescript@5.9.3))
-      typedoc-plugin-markdown: 3.17.1(typedoc@0.25.10(typescript@5.9.3))
-      zod: 3.25.67
-    transitivePeerDependencies:
-      - '@types/node'
-      - better-sqlite3
-      - mysql
-      - mysql2
-      - pg
-      - pg-native
-      - sqlite3
-      - supports-color
-      - tedious
-      - typescript
 
   '@strapi/types@5.33.1(@types/node@20.19.30)(better-sqlite3@12.4.1)(typescript@5.9.3)':
     dependencies:
@@ -24242,14 +24237,6 @@ snapshots:
     dependencies:
       handlebars: 4.7.8
       typedoc: 0.25.10(typescript@5.9.3)
-
-  typedoc@0.25.10(typescript@5.4.4):
-    dependencies:
-      lunr: 2.3.9
-      marked: 4.3.0
-      minimatch: 9.0.5
-      shiki: 0.14.7
-      typescript: 5.4.4
 
   typedoc@0.25.10(typescript@5.9.3):
     dependencies:
