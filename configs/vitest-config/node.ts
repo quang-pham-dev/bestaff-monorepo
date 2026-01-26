@@ -1,4 +1,4 @@
-import { baseConfig } from './index.js';
+import { baseConfig } from './index.ts';
 import { defineConfig, mergeConfig } from 'vitest/config';
 
 export const nodeConfig = defineConfig(

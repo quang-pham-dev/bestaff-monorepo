@@ -34,6 +34,7 @@
     "@bestaff/eslint-config": "workspace:*",
     "@bestaff/typescript-config": "workspace:*",
     "@bestaff/prettier-config": "workspace:*",
+    "@bestaff/vitest-config": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "tsup": "catalog:",
@@ -47,5 +48,5 @@
     "pino-pretty": "catalog:logger-libs",
     "pino-http": "catalog:logger-libs"
   },
-  "prettier": "@bestaff/prettier-config"
+  "prettier": "@bestaff/prettier-config/base"
 }

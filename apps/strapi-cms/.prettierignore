@@ -1,0 +1,8 @@
+.env.example
+dist
+build
+coverage
+node_modules
+.turbo
+.strapi
+.tmp

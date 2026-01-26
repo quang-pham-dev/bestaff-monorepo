@@ -8,7 +8,7 @@ module.exports = {
   singleQuote: true,
   trailingComma: 'all',
   printWidth: 80,
-  endOfLine: 'auto',
+  endOfLine: 'lf',
   plugins: ['@trivago/prettier-plugin-sort-imports'],
   importOrderSeparation: true,
   importOrderSortSpecifiers: true,

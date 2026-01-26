@@ -8,6 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
     "check-types": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -24,6 +26,7 @@
     "@bestaff/eslint-config": "workspace:*",
     "@bestaff/prettier-config": "workspace:*",
     "@bestaff/typescript-config": "workspace:*",
+    "@bestaff/vitest-config": "workspace:*",
     "@testing-library/dom": "catalog:testing",
     "@testing-library/jest-dom": "catalog:testing",
     "@testing-library/react": "catalog:testing",
@@ -40,5 +43,5 @@
     "vite-tsconfig-paths": "catalog:vite-ecosystem",
     "vitest": "catalog:testing"
   },
-  "prettier": "@bestaff/prettier-config"
+  "prettier": "@bestaff/prettier-config/base"
 }

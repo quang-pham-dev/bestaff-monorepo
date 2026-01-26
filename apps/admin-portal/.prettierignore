@@ -3,3 +3,6 @@
 src/routeTree.gen.ts
 **/*.gen.ts
 coverage
+dist
+node_modules
+.turbo

@@ -60,6 +60,7 @@
     "@bestaff/eslint-config": "workspace:*",
     "@bestaff/prettier-config": "workspace:*",
     "@bestaff/typescript-config": "workspace:*",
+    "@bestaff/vitest-config": "workspace:*",
     "@testing-library/dom": "catalog:testing",
     "@testing-library/jest-dom": "catalog:testing",
     "@testing-library/react": "catalog:testing",
@@ -121,5 +122,5 @@
     "tw-animate-css": "catalog:web-ui",
     "vaul": "catalog:web-ui"
   },
-  "prettier": "@bestaff/prettier-config"
+  "prettier": "@bestaff/prettier-config/base"
 }
